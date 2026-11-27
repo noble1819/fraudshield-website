@@ -260,7 +260,9 @@ body[data-mode="risk"] .hero {
 }
 
 .phone {
-  width: min(100%, 300px);
+  width: 300px;
+  max-width: 100%;
+  height: 640px;
   margin: 0 auto;
   padding: 0.85rem;
   border-radius: 2rem;
@@ -268,6 +270,7 @@ body[data-mode="risk"] .hero {
   background: linear-gradient(160deg, #101f2b, #071018);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   transition: border-color 220ms ease, box-shadow 220ms ease;
+  box-sizing: border-box;
 }
 
 body[data-mode="risk"] .phone {
@@ -298,12 +301,16 @@ body[data-mode="risk"] .phone {
 }
 
 .phone-screen {
+  height: calc(640px - 1.7rem - 1.75rem);
   border-radius: 1.35rem;
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #0a2433 0%, var(--ink) 40%, #040b11 100%);
   padding: 1.1rem 1rem 1.25rem;
-  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition: background 280ms ease, border-color 220ms ease;
+  box-sizing: border-box;
 }
 
 body[data-mode="risk"] .phone-screen {
@@ -341,10 +348,18 @@ body[data-mode="risk"] .phone-screen {
   background: rgba(255, 107, 74, 0.14);
   display: grid;
   gap: 0.25rem;
+  min-height: 4.4rem;
+  flex-shrink: 0;
+  transition: opacity 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
 .threat-banner[hidden] {
-  display: none !important;
+  display: grid !important;
+  visibility: hidden;
+  opacity: 0;
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
 }
 
 .threat-banner strong {
@@ -361,11 +376,12 @@ body[data-mode="risk"] .phone-screen {
 
 .app-radar {
   position: relative;
-  width: 120px;
-  height: 120px;
-  margin: 1.2rem auto 0.55rem;
+  width: 108px;
+  height: 108px;
+  margin: 0.95rem auto 0.45rem;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .app-ring {
@@ -438,7 +454,7 @@ body[data-mode="risk"] .app-ring {
 }
 
 .app-panel {
-  margin-top: 0.85rem;
+  margin-top: auto;
   padding: 0.9rem;
   border-radius: 0.95rem;
   border: 1px solid var(--line);
@@ -719,7 +735,12 @@ body[data-mode="risk"] .app-btn {
   }
 
   .phone {
-    width: min(100%, 280px);
+    width: 280px;
+    height: 600px;
+  }
+
+  .phone-screen {
+    height: calc(600px - 1.7rem - 1.75rem);
   }
 
   .phone-caption {
