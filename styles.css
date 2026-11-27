@@ -10,8 +10,19 @@
   --signal-dim: #1a9f74;
   --alert: #ff6b4a;
   --info: #3db8ff;
+  --accent: var(--signal);
+  --accent-dim: var(--signal-dim);
+  --accent-glow: rgba(46, 230, 166, 0.18);
+  --accent-soft: rgba(46, 230, 166, 0.12);
   --display: "Space Grotesk", system-ui, sans-serif;
   --body: "DM Sans", system-ui, sans-serif;
+}
+
+body[data-mode="risk"] {
+  --accent: var(--alert);
+  --accent-dim: #c94d35;
+  --accent-glow: rgba(255, 107, 74, 0.2);
+  --accent-soft: rgba(255, 107, 74, 0.14);
 }
 
 *,
@@ -67,7 +78,8 @@ a {
   font-family: var(--display);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--signal);
+  color: var(--accent);
+  transition: color 220ms ease;
 }
 
 .nav-links {
@@ -86,9 +98,10 @@ a {
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--ink);
-  background: var(--signal);
+  background: var(--accent);
   padding: 0.55rem 0.95rem;
   border-radius: 0.7rem;
+  transition: background 220ms ease;
 }
 
 .hero {
@@ -100,9 +113,17 @@ a {
   padding: 7rem 6vw 4rem;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 70% 55% at 70% 35%, rgba(46, 230, 166, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 70% 35%, var(--accent-glow), transparent 60%),
     radial-gradient(ellipse 50% 40% at 15% 80%, rgba(61, 184, 255, 0.08), transparent 55%),
     linear-gradient(165deg, #0a2433 0%, var(--ink) 42%, #040b11 100%);
+  transition: background 320ms ease;
+}
+
+body[data-mode="risk"] .hero {
+  background:
+    radial-gradient(ellipse 70% 55% at 70% 35%, rgba(255, 107, 74, 0.2), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 12% 78%, rgba(255, 107, 74, 0.08), transparent 55%),
+    linear-gradient(165deg, #2a1210 0%, var(--ink) 42%, #0a0606 100%);
 }
 
 .hero-glow {
@@ -111,9 +132,10 @@ a {
   width: min(70vw, 640px);
   height: min(70vw, 640px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(46, 230, 166, 0.18), transparent 65%);
+  background: radial-gradient(circle, var(--accent-glow), transparent 65%);
   filter: blur(8px);
   animation: drift 12s ease-in-out infinite alternate;
+  transition: background 220ms ease;
 }
 
 .hero-grid {
@@ -140,7 +162,8 @@ a {
   font-size: clamp(2.4rem, 8vw, 4.6rem);
   letter-spacing: -0.04em;
   line-height: 0.95;
-  color: var(--signal);
+  color: var(--accent);
+  transition: color 220ms ease;
 }
 
 .hero h1 {
@@ -183,9 +206,39 @@ a {
   transform: translateY(-1px);
 }
 
-.btn.solid {
-  background: var(--signal);
+.mode-toggle {
+  display: inline-flex;
+  margin-top: 1.35rem;
+  padding: 0.28rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(12, 26, 36, 0.7);
+  gap: 0.2rem;
+}
+
+.mode-btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--mist);
+  background: transparent;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.mode-btn.is-active {
   color: var(--ink);
+  background: var(--accent);
+}
+
+.btn.solid {
+  background: var(--accent);
+  color: var(--ink);
+  transition: background 220ms ease, transform 160ms ease;
 }
 
 .btn.ghost {
@@ -219,9 +272,13 @@ a {
   position: absolute;
   inset: 0;
   margin: auto;
-  border: 1.5px solid rgba(46, 230, 166, 0.35);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 50%;
   animation: pulse 2.4s ease-in-out infinite;
+}
+
+body[data-mode="risk"] .ring {
+  animation-duration: 1s;
 }
 
 .r1 {
@@ -246,8 +303,13 @@ a {
   left: 50%;
   top: 50%;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--signal), transparent);
+  background: linear-gradient(90deg, var(--accent), transparent);
   animation: spin 10s linear infinite;
+}
+
+body[data-mode="risk"] .sweep {
+  animation: none;
+  opacity: 0.35;
 }
 
 .core {
@@ -256,18 +318,20 @@ a {
   width: 34%;
   aspect-ratio: 1;
   border-radius: 22%;
-  border: 1.5px solid var(--signal);
-  background: rgba(46, 230, 166, 0.12);
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
   display: grid;
   place-items: center;
+  transition: border-color 220ms ease, background 220ms ease;
 }
 
 .badge {
   width: 28%;
   height: 34%;
-  border: 2px solid var(--signal);
+  border: 2px solid var(--accent);
   border-radius: 6px 6px 14px 14px;
-  background: var(--signal);
+  background: var(--accent);
+  transition: background 220ms ease, border-color 220ms ease;
 }
 
 .blip {
@@ -303,7 +367,222 @@ a {
   font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.28em;
-  color: var(--signal);
+  color: var(--accent);
+  transition: color 220ms ease;
+}
+
+.preview-section {
+  background:
+    radial-gradient(ellipse 55% 45% at 0% 20%, var(--accent-glow), transparent 55%),
+    var(--ink);
+}
+
+.preview-layout {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.phone {
+  width: min(100%, 320px);
+  margin: 0 auto;
+  padding: 0.85rem;
+  border-radius: 2rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, #101f2b, #071018);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.phone-notch {
+  width: 38%;
+  height: 0.7rem;
+  margin: 0.2rem auto 0.85rem;
+  border-radius: 999px;
+  background: #02080d;
+}
+
+.phone-screen {
+  border-radius: 1.35rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #0a2433 0%, var(--ink) 40%, #040b11 100%);
+  padding: 1.1rem 1rem 1.25rem;
+  min-height: 520px;
+}
+
+.app-brand {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.app-title {
+  margin: 0.45rem 0 0;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.app-sub {
+  margin: 0.4rem 0 0;
+  color: var(--mist);
+  font-size: 0.88rem;
+}
+
+.threat-banner {
+  margin-top: 0.9rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--alert);
+  background: rgba(255, 107, 74, 0.14);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.threat-banner strong {
+  color: var(--alert);
+  font-family: var(--display);
+  font-size: 0.98rem;
+}
+
+.threat-banner span {
+  color: var(--foam);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.app-radar {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 1.2rem auto 0.55rem;
+  display: grid;
+  place-items: center;
+}
+
+.app-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+body[data-mode="risk"] .app-ring {
+  animation-duration: 0.9s;
+}
+
+.app-core {
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+}
+
+.app-badge {
+  width: 28%;
+  height: 34%;
+  border: 2px solid var(--accent);
+  border-radius: 6px 6px 12px 12px;
+  background: var(--accent);
+}
+
+.app-status {
+  margin: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.app-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.app-stats div {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgba(12, 26, 36, 0.85);
+  padding: 0.65rem 0.45rem;
+  text-align: center;
+}
+
+.app-stats strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.app-stats span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.62rem;
+  color: var(--mist);
+  line-height: 1.25;
+}
+
+.app-panel {
+  margin-top: 0.85rem;
+  padding: 0.9rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--line);
+  background: rgba(12, 26, 36, 0.8);
+}
+
+.app-panel-title {
+  margin: 0 0 0.65rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.app-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--body);
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+body[data-mode="risk"] .app-btn {
+  background: var(--alert);
+  color: #fff;
+}
+
+.app-hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.75rem;
+  color: var(--mist);
+  line-height: 1.4;
+}
+
+.preview-notes {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.preview-notes h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.2rem;
+}
+
+.preview-notes p {
+  margin: 0.35rem 0 0;
+  color: var(--mist);
 }
 
 .section {
@@ -319,7 +598,8 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--signal);
+  color: var(--accent);
+  transition: color 220ms ease;
 }
 
 .section h2 {
@@ -357,8 +637,9 @@ a {
   margin-bottom: 0.55rem;
   font-family: var(--display);
   font-weight: 500;
-  color: var(--signal-dim);
+  color: var(--accent-dim);
   letter-spacing: 0.08em;
+  transition: color 220ms ease;
 }
 
 .step h3,
@@ -379,7 +660,7 @@ a {
 
 .protection {
   background:
-    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(46, 230, 166, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 0%, var(--accent-glow), transparent 55%),
     var(--ink);
 }
 
@@ -426,9 +707,10 @@ a {
 
 .footer strong {
   display: block;
-  color: var(--signal);
+  color: var(--accent);
   font-family: var(--display);
   margin-bottom: 0.25rem;
+  transition: color 220ms ease;
 }
 
 .footer p {
@@ -519,6 +801,15 @@ a {
 
   .radar {
     width: min(100%, 420px);
+  }
+
+  .preview-layout {
+    grid-template-columns: 340px 1fr;
+    gap: 3rem;
+  }
+
+  .phone {
+    margin: 0;
   }
 
   .steps,
