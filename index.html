@@ -22,8 +22,8 @@
     <header class="nav">
       <a class="nav-brand" href="#top">FraudShield</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#preview">Live preview</a>
         <a href="#how">How it works</a>
+        <a href="#protection">Protection</a>
         <a href="#get">Get the app</a>
       </nav>
       <a class="nav-cta" href="https://github.com/noble1819/fraudshield" target="_blank" rel="noreferrer"
@@ -55,38 +55,14 @@
 
           <div class="cta-row">
             <a class="btn solid" href="#get">Get FraudShield</a>
-            <a class="btn ghost" href="#preview">See app preview</a>
+            <a class="btn ghost" href="#how">See how it works</a>
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="radar">
-            <span class="ring r1"></span>
-            <span class="ring r2"></span>
-            <span class="ring r3"></span>
-            <span class="sweep"></span>
-            <div class="core">
-              <span class="badge"></span>
-            </div>
-            <span class="blip b1"></span>
-            <span class="blip b2"></span>
-            <span class="blip b3"></span>
-          </div>
-          <p class="radar-status" data-copy="status">LIVE SHIELD</p>
-        </div>
-      </section>
-
-      <section class="section preview-section" id="preview">
-        <p class="eyebrow">Live preview</p>
-        <h2>Flip the shield. Watch the screen change.</h2>
-        <p class="section-lede">
-          Same toggle as above — a realistic FraudShield home view for all clear vs under risk.
-        </p>
-
-        <div class="preview-layout reveal">
-          <div class="phone" aria-label="FraudShield app preview">
+        <div class="hero-visual">
+          <div class="phone" id="preview" aria-label="FraudShield app preview">
             <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-screen">
+            <div class="phone-screen" data-phone-screen>
               <p class="app-brand">FraudShield</p>
               <h3 class="app-title" data-copy="appTitle">You are covered</h3>
               <p class="app-sub" data-copy="appSub">
@@ -98,7 +74,7 @@
                 <span>Fraudsters can call or text you while protection is stopped.</span>
               </div>
 
-              <div class="app-radar">
+              <div class="app-radar" aria-hidden="true">
                 <span class="app-ring"></span>
                 <span class="app-core"><span class="app-badge"></span></span>
               </div>
@@ -106,37 +82,31 @@
 
               <div class="app-stats">
                 <div>
-                  <strong>12</strong>
+                  <strong data-copy="statToday">12</strong>
                   <span>Blocked today</span>
                 </div>
                 <div>
-                  <strong>8</strong>
+                  <strong data-copy="statCalls">8</strong>
                   <span>Calls stopped</span>
                 </div>
                 <div>
-                  <strong>4</strong>
+                  <strong data-copy="statSms">4</strong>
                   <span>SMS stopped</span>
                 </div>
               </div>
 
               <div class="app-panel">
                 <p class="app-panel-title">Quick controls</p>
-                <button type="button" class="app-btn" data-copy="appBtn" disabled>Pause protection</button>
+                <button type="button" class="app-btn" data-copy="appBtn" data-sync-toggle>
+                  Pause protection
+                </button>
                 <p class="app-hint" data-copy="appHint">Demo mode uses your live settings and blocklist.</p>
               </div>
             </div>
           </div>
-
-          <aside class="preview-notes">
-            <article>
-              <h3>All clear</h3>
-              <p>Green shield, covered copy, live status — protection is running.</p>
-            </article>
-            <article>
-              <h3>Under risk</h3>
-              <p>Red alert pulse, threat banner, paused status — shield is off.</p>
-            </article>
-          </aside>
+          <p class="phone-caption">
+            Toggle <strong>All clear</strong> / <strong>Under risk</strong> to preview both states.
+          </p>
         </div>
       </section>
 

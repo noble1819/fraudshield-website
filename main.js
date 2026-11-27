@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js-ready");
+
 const reveals = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
@@ -10,10 +12,15 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+    { threshold: 0.12, rootMargin: "0px 0px -4% 0px" },
   );
 
   reveals.forEach((el) => observer.observe(el));
+
+  // Safety: never leave content stuck invisible
+  window.setTimeout(() => {
+    reveals.forEach((el) => el.classList.add("in"));
+  }, 2500);
 } else {
   reveals.forEach((el) => el.classList.add("in"));
 }
@@ -41,22 +48,26 @@ const COPY = {
   clear: {
     headline: "You are covered.",
     lede: "Protection is on. Fraud calls and scam texts are filtered against your rules and community intel.",
-    status: "LIVE SHIELD",
     appTitle: "You are covered",
     appSub: "Fraud calls and scam texts are filtered against your rules.",
     appStatus: "LIVE SHIELD",
     appBtn: "Pause protection",
     appHint: "Demo mode uses your live settings and blocklist.",
+    statToday: "12",
+    statCalls: "8",
+    statSms: "4",
   },
   risk: {
     headline: "You may go under threat.",
     lede: "Protection is stopped. Scam calls and messages can reach you again until the shield is back on.",
-    status: "STOPPED · AT RISK",
     appTitle: "Protection stopped",
     appSub: "Shield is off. Scam calls and messages can reach you again.",
     appStatus: "STOPPED · AT RISK",
     appBtn: "Enable protection",
     appHint: "Turn protection back on to resume blocking.",
+    statToday: "0",
+    statCalls: "0",
+    statSms: "0",
   },
 };
 
@@ -87,6 +98,13 @@ function setMode(mode) {
 document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
   btn.addEventListener("click", () => {
     setMode(btn.getAttribute("data-mode-btn"));
+  });
+});
+
+document.querySelectorAll("[data-sync-toggle]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const current = document.body.dataset.mode === "risk" ? "risk" : "clear";
+    setMode(current === "risk" ? "clear" : "risk");
   });
 });
 
