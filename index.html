@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FraudShield — Block fraud calls & scam messages</title>
+    <meta
+      name="description"
+      content="FraudShield blocks fraud calls and scam SMS with on-device rules, OpenTrust India intel, and Android call screening."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="nav-brand" href="#top">FraudShield</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#protection">Protection</a>
+        <a href="#get">Get the app</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/noble1819/fraudshield" target="_blank" rel="noreferrer"
+        >GitHub</a
+      >
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="FraudShield">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="brand">FraudShield</p>
+          <h1>Stop scam calls before they ring.</h1>
+          <p class="lede">
+            On-device rules, India OpenTrust intel, and Android screening that silences fraud calls and
+            filters scam SMS alerts.
+          </p>
+          <div class="cta-row">
+            <a class="btn solid" href="#get">Get FraudShield</a>
+            <a class="btn ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="radar">
+            <span class="ring r1"></span>
+            <span class="ring r2"></span>
+            <span class="ring r3"></span>
+            <span class="sweep"></span>
+            <div class="core">
+              <span class="badge"></span>
+            </div>
+            <span class="blip b1"></span>
+            <span class="blip b2"></span>
+            <span class="blip b3"></span>
+          </div>
+          <p class="radar-status">LIVE SHIELD</p>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <p class="eyebrow">How it works</p>
+        <h2>Score the threat. Block the noise.</h2>
+        <p class="section-lede">
+          Every number and message is checked against your rules before it reaches you.
+        </p>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Match your blocklist</h3>
+            <p>
+              Exact numbers, prefixes, digit sequences, or caller names that contain words like
+              “loan”.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Read the signals</h3>
+            <p>
+              OTP scams, fake KYC, phishing urgency, and prize bait raise the risk score instantly.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Silence on device</h3>
+            <p>
+              Android Call Screening rejects the call. SMS notification filtering hides the scam
+              alert.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section protection" id="protection">
+        <p class="eyebrow">Protection</p>
+        <h2>Built for real fraud patterns.</h2>
+        <p class="section-lede">
+          Local rules stay on your phone. OpenTrust adds India merchant reports when you want them.
+        </p>
+
+        <div class="feature-rail">
+          <article class="feature reveal">
+            <h3>Call screening</h3>
+            <p>Block private IDs, telemarketing prefixes, and known scam numbers before the ring.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>SMS filter</h3>
+            <p>Suppress scam message alerts that ask for OTPs, KYC updates, or prize claim fees.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>OpenTrust India</h3>
+            <p>Optional live lookups for +91 numbers, with an on-device cache for offline repeats.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>You stay in control</h3>
+            <p>Pause protection anytime. When it’s off, FraudShield warns you may go under threat.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section get" id="get">
+        <div class="get-panel reveal">
+          <p class="eyebrow">Get the app</p>
+          <h2>Install the Android build. Turn the shield on.</h2>
+          <p class="section-lede">
+            FraudShield is open source. Clone it, build a native Android binary, then enable Call
+            Screening and SMS notification access.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn solid"
+              href="https://github.com/noble1819/fraudshield"
+              target="_blank"
+              rel="noreferrer"
+              >View on GitHub</a
+            >
+            <a class="btn ghost" href="https://github.com/noble1819/fraudshield#readme" target="_blank" rel="noreferrer"
+              >Setup guide</a
+            >
+          </div>
+          <pre class="code" tabindex="0"><code>git clone https://github.com/noble1819/fraudshield.git
+cd fraudshield
+npx expo prebuild -p android
+npx expo run:android</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>FraudShield</strong>
+        <p>Block fraud calls and scam messages.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/noble1819/fraudshield" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://opentrust.in" target="_blank" rel="noreferrer">OpenTrust</a>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
